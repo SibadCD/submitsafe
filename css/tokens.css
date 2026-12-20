@@ -1,41 +1,97 @@
-/* Variables de diseño. Salen de docs/DESIGN.md: si cambian un valor, cámbienlo en los dos.
-   Los componentes usan estas variables; no escriban colores ni tamaños sueltos en estilos.css. */
+/* Variables de diseño de SubmitSafe. Salen de docs/DESIGN.md (que a su vez sale del Figma):
+   si cambian un valor, cámbienlo en los dos. Los componentes usan estas variables;
+   no escriban colores ni tamaños sueltos en estilos.css. */
 :root {
-  /* Colores */
-  --color-primary: #8f0000;
+  /* Colores de marca y superficies (Figma) */
+  --color-primary: #1d4ed8;          /* botón principal, enlaces, sección activa */
   --color-on-primary: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-alt: #f6f1f1;
-  --color-on-surface: #222222;
-  --color-on-surface-muted: #555555;
-  --color-line: #cccccc;
-  --color-success: #2e7d32;
-  --color-error: #c62828;
-  --color-focus: #1565c0;
+  --color-primary-soft: #e6eeff;     /* fondo de la sección activa del menú */
+  --color-brand-ink: #0b1f6b;        /* títulos y nombre "SubmitSafe" */
+  --color-avatar: #4f6df5;
+  --color-background: #f3f6fc;       /* fondo de la página */
+  --color-surface: #ffffff;          /* tarjetas */
+  --color-line: #e3e9f4;             /* bordes de tarjetas y barras */
+  --color-on-surface: #0f1b3d;       /* títulos de tarjeta */
+  --color-text: #27355c;             /* texto de listas */
+  --color-text-muted: #5c6a89;       /* datos secundarios */
+  --color-text-subtle: #5a6684;      /* migas y metadatos (Figma: #6b7896, oscurecido para contraste AA) */
+  --color-nav: #4a5878;              /* secciones del menú */
 
-  /* Tipografía */
-  --font-family: Arial, Helvetica, sans-serif;
-  --font-size-title: 24px;
-  --font-size-body: 18px;
+  /* Zona de carga y aviso informativo */
+  --color-drop-bg: #f0f5ff;
+  --color-drop-border: #9db6f2;
+  --color-drop-icon-bg: #dfe9ff;
+  --color-info-bg: #eaf1ff;
+  --color-outline-primary: #c9d7f7;  /* borde del botón secundario azul */
+
+  /* Estado pendiente (ámbar) */
+  --color-pending-bg: #fff0dc;
+  --color-pending-border: #f5c58a;
+  --color-pending-text: #92400e;     /* Figma usa #b45309 en la etiqueta; #92400e para contraste AA */
+  --color-alert-text: #e90927;       /* "El archivo aún NO ESTÁ ENTREGADO" */
+
+  /* Éxito y error */
+  --color-success: #16a34a;
+  --color-error: #d93025;
+  --color-error-text: #c0262d;
+  --color-error-text-soft: #a4373c;
+  --color-error-bg: #fdecec;
+  --color-error-bg-soft: #fdf3f3;
+  --color-error-border: #f5c2c4;
+  --color-error-border-soft: #f5d5d6;
+  --color-error-outline: #f2c4c6;    /* borde del botón "Eliminar" */
+  --color-pdf-bg: #fde8e8;
+  --color-doc-bg: #e3edff;
+  --color-doc-text: #2563eb;
+
+  --color-focus: #0b1f6b;
+  --color-overlay: rgba(15, 27, 61, 0.4);
+
+  /* Tipografía: Inter (Google Fonts), como en el Figma */
+  --font-family: "Inter", Arial, Helvetica, sans-serif;
+  --font-size-display: 30px;         /* título de la actividad */
+  --font-size-display-mobile: 24px;
+  --font-size-error-title: 22px;
+  --font-size-brand: 20px;
+  --font-size-body: 16px;            /* mínimo de 16 px (Figma usa 13 a 15 px en textos secundarios) */
   --font-size-label: 16px;
+  --font-size-tiny: 12px;            /* solo en las insignias decorativas PDF/DOC */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  --line-height-title: 1.25;
-  --line-height-body: 1.5;
+  --font-weight-extrabold: 800;
+  --line-height-title: 1.27;
+  --line-height-body: 1.45;
+  --line-height-tight: 1.2;
 
   /* Radios */
-  --rounded-sm: 4px;
-  --rounded-md: 8px;
+  --rounded-sm: 8px;
+  --rounded-md: 12px;
+  --rounded-lg: 16px;
+  --rounded-pill: 999px;
 
   /* Espaciado */
   --space-xs: 4px;
   --space-sm: 8px;
+  --space-12: 12px;
   --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
+  --space-lg: 20px;
+  --space-xl: 28px;
+  --space-2xl: 48px;
   --touch-target: 44px;
-  --content-width: 640px;
+  --button-height: 50px;
 
-  /* Marco de celular (solo con data-vista="celular", en pantallas anchas) */
+  /* Estructura de la pantalla (Figma: 1440 × 900) */
+  --sidebar-width: 240px;
+  --topbar-height: 72px;
+  --content-width: 1088px;
+  --column-info: 520px;
+  --icon-sm: 18px;
+  --icon-md: 20px;
+  --icon-lg: 26px;
+
+  /* Marco de celular: la plantilla lo trae, pero esta app usa Vista: todas (no se usa) */
   --color-frame: #222222;
   --color-backdrop: #e6e6e6;
   --frame-width: 390px;

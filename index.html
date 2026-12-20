@@ -1,16 +1,13 @@
 <!DOCTYPE html>
-<!-- data-vista="todas": la app se adapta al celular y al computador.
-     data-vista="celular": su Figma es solo de teléfono; en el computador se ve dentro de un marco de celular
-     (lo decide docs/DESIGN.md, sección Layout). -->
+<!-- Vista: todas (docs/DESIGN.md). El Figma es de escritorio (1440 × 900); en el celular se apila en una columna
+     y el menú lateral se abre con el botón "Menú". -->
 <html lang="es" data-vista="todas">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Proyecto HCI</title>
-  <!-- Para instalarla en el celular (Agregar a pantalla de inicio): nombre e ícono en manifest.json e img/. -->
+  <title>SubmitSafe</title>
   <script>
-    // El manifiesto solo sirve publicado (https). Abierto con doble clic (file://) el navegador lo bloquea
-    // y marca un error en la consola, así que en ese caso no se agrega.
+    // El manifiesto solo sirve publicado (https). Abierto con doble clic (file://) el navegador lo bloquea.
     if (location.protocol !== 'file:') {
       const manifiesto = document.createElement('link');
       manifiesto.rel = 'manifest';
@@ -20,53 +17,213 @@
   </script>
   <link rel="icon" href="img/icono-192.png">
   <link rel="apple-touch-icon" href="img/icono-192.png">
-  <meta name="theme-color" content="#8f0000">
+  <meta name="theme-color" content="#1d4ed8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
+  <!-- Inter es la tipografía del Figma (docs/DESIGN.md). Si no carga, se usa Arial. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <header class="barra">
-    <h1>Proyecto HCI</h1>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Íconos Lucide (licencia ISC), los mismos trazos que usa el Figma. Se usan con <svg><use href="#i-nombre"/></svg>. -->
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-file" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-align-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /></symbol>
+  <symbol id="i-subir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-arrow-up-from-line" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 9-6-6-6 6" /> <path d="M12 3v14" /> <path d="M5 21h14" /></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+  <symbol id="i-campana" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-bell" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol>
+  <symbol id="i-inicio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+  <symbol id="i-entregas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-inbox" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+  <symbol id="i-perfil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-user" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol>
+  <symbol id="i-salir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-log-out" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-circle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><svg class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+</svg>
+
+  <h1 class="solo-lector">SubmitSafe: entrega de actividades</h1>
+
+  <!-- Menú lateral del Figma. En el celular se abre con "Menú". Solo "Actividades" tiene pantalla en este sprint. -->
+  <nav class="lateral" id="menu-lateral" aria-label="Menú principal">
+    <div class="marca">
+      <span class="emblema"><svg class="icono chico" aria-hidden="true"><use href="#i-file"/></svg></span>
+      <span class="nombre-app">SubmitSafe</span>
+    </div>
+    <ul class="secciones">
+      <li><span class="seccion"><svg class="icono chico" aria-hidden="true"><use href="#i-inicio"/></svg>Inicio</span></li>
+      <li><a class="seccion activa" href="#/actividad" aria-current="page"><svg class="icono chico" aria-hidden="true"><use href="#i-lista"/></svg>Actividades</a></li>
+      <li><span class="seccion"><svg class="icono chico" aria-hidden="true"><use href="#i-entregas"/></svg>Mis entregas</span></li>
+      <li><span class="seccion"><svg class="icono chico" aria-hidden="true"><use href="#i-calendario"/></svg>Calendario</span></li>
+      <li><span class="seccion"><svg class="icono chico" aria-hidden="true"><use href="#i-perfil"/></svg>Perfil</span></li>
+    </ul>
+    <span class="seccion salir"><svg class="icono chico" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</span>
+  </nav>
+  <div class="fondo-menu" id="fondo-menu"></div>
+
+  <header class="superior">
+    <button class="boton-menu" id="boton-menu" type="button" aria-label="Menú" aria-controls="menu-lateral" aria-expanded="false">
+      <svg class="icono" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <div class="marca">
+      <span class="emblema"><svg class="icono chico" aria-hidden="true"><use href="#i-file"/></svg></span>
+      <span class="nombre-app">SubmitSafe</span>
+    </div>
+    <span class="campana" title="Notificaciones"><svg class="icono" aria-hidden="true"><use href="#i-campana"/></svg><span class="solo-lector">Notificaciones</span></span>
+    <span class="usuario"><span class="avatar" aria-hidden="true">C</span><span class="nombre-usuario">Camila</span></span>
   </header>
 
   <main>
-    <!-- Una <section data-pantalla="..."> por pantalla del Figma (docs/03-figma.md).
-         El agente reemplaza estas dos pantallas de muestra con las del proyecto. -->
-    <section data-pantalla="inicio">
-      <h2>La plantilla funciona</h2>
-      <div class="tarjeta">
-        <p>Si ven esta página publicada, GitHub Pages está listo.</p>
-        <p>Siguiente paso: llenen los archivos de la carpeta <code>docs/</code> y pidan al agente la primera historia con <code>prompts/01-arrancar.md</code>.</p>
-      </div>
-      <div class="acciones">
-        <a class="boton principal" href="#/prueba">Probar la navegación</a>
+    <!-- 01: Actividad pendiente (H01: ver estado y requisitos; H02: seleccionar el PDF) -->
+    <section data-pantalla="actividad" aria-labelledby="titulo-01">
+      <p class="migas">‹&nbsp; Actividades</p>
+      <div class="columnas">
+        <div class="columna info">
+          <div class="tarjeta">
+            <h2 class="titulo-actividad" id="titulo-01">Proyecto de Interacción Humano-Computador</h2>
+            <div class="fila-estado">
+              <span class="etiqueta pendiente"><span class="punto" aria-hidden="true"></span>Pendiente de entrega</span>
+            </div>
+            <p class="datos-actividad">Entrega: 20 de octubre de 2026, 23:59<br>Profesor: Ana García</p>
+          </div>
+          <div class="tarjeta">
+            <h3 class="titulo-tarjeta">Requisitos de entrega</h3>
+            <ul class="lista-requisitos">
+              <li><svg class="icono" aria-hidden="true"><use href="#i-file"/></svg>Formato: PDF</li>
+              <li><svg class="icono" aria-hidden="true"><use href="#i-clock"/></svg>Tamaño máximo: 20 MB</li>
+              <li><svg class="icono" aria-hidden="true"><use href="#i-lista"/></svg>Máximo: 1 archivo</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="columna carga">
+          <div class="zona-carga" id="zona-carga">
+            <span class="circulo-subir" aria-hidden="true"><svg class="icono"><use href="#i-subir"/></svg></span>
+            <p class="indicacion">Arrastra tu archivo aquí<br>o</p>
+            <button class="boton principal" type="button" id="boton-seleccionar">Seleccionar archivo (PDF válido)</button>
+            <button class="enlace-prueba" type="button" id="boton-prueba-invalido">Probar con archivo inválido (.docx)</button>
+          </div>
+          <div class="aviso info">
+            <svg class="icono" aria-hidden="true"><use href="#i-info"/></svg>
+            <p>Todavía no has entregado esta actividad.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section data-pantalla="prueba">
-      <h2>Segunda pantalla</h2>
-      <p>Esta pantalla se abrió con el enlace <code>#/prueba</code>. Así se conectan las pantallas del flujo.</p>
-      <p>Veces que abrieron esta pantalla en este navegador: <strong id="contador">0</strong> (se guarda con <code>js/datos.js</code>).</p>
-      <div class="acciones">
-        <a class="boton" href="#/inicio">Volver</a>
+    <!-- 02: Archivo seleccionado (H02). El estado sigue en "Pendiente de entrega". -->
+    <section data-pantalla="archivo" aria-labelledby="titulo-02">
+      <p class="migas">‹&nbsp; Actividades</p>
+      <div class="columnas">
+        <div class="columna info">
+          <div class="tarjeta">
+            <h2 class="titulo-actividad" id="titulo-02">Proyecto de Interacción Humano-Computador</h2>
+            <div class="fila-estado">
+              <span class="etiqueta pendiente"><span class="punto" aria-hidden="true"></span>Pendiente de entrega</span>
+              <p class="no-entregado">El archivo aún NO ESTÁ ENTREGADO</p>
+            </div>
+            <p class="datos-actividad">Entrega: 20 de octubre de 2026, 23:59<br>Profesor: Ana García</p>
+          </div>
+        </div>
+
+        <div class="columna carga">
+          <div class="tarjeta">
+            <h3 class="titulo-tarjeta" id="foco-02" tabindex="-1">Archivo seleccionado</h3>
+            <div class="archivo">
+              <span class="insignia pdf" aria-hidden="true">PDF</span>
+              <div class="info-archivo">
+                <p class="nombre-archivo" id="archivo-nombre"></p>
+                <p class="meta-archivo" id="archivo-meta"></p>
+              </div>
+            </div>
+            <div class="acciones">
+              <button class="boton secundario" type="button" id="boton-cambiar">Cambiar archivo</button>
+              <button class="boton peligro" type="button" id="boton-eliminar">Eliminar</button>
+            </div>
+          </div>
+
+          <div class="tarjeta">
+            <h3 class="titulo-tarjeta">Revisión del archivo</h3>
+            <ul class="validaciones">
+              <li><span class="marca-ok" aria-hidden="true"><svg class="icono"><use href="#i-check"/></svg></span>Formato PDF</li>
+              <li><span class="marca-ok" aria-hidden="true"><svg class="icono"><use href="#i-check"/></svg></span>Tamaño permitido (máx. 20 MB)</li>
+              <li><span class="marca-ok" aria-hidden="true"><svg class="icono"><use href="#i-check"/></svg></span>Archivo listo para revisar</li>
+            </ul>
+            <div class="aviso pendiente" role="status">
+              <svg class="icono" aria-hidden="true"><use href="#i-alerta"/></svg>
+              <p>Archivo validado, pero la tarea <strong>AÚN NO HA SIDO ENTREGADA.</strong> Presiona 'Continuar a revisión' para confirmar el envío.</p>
+            </div>
+          </div>
+
+          <!-- La revisión (pantalla 03) es la historia H05 del sprint 2: el botón se ve, pero todavía no avanza. -->
+          <button class="boton principal ancho" type="button" id="boton-continuar" aria-disabled="true" aria-describedby="nota-continuar">Continuar a revisión&nbsp; →</button>
+          <p class="nota-boton" id="nota-continuar">La revisión y el envío llegan en el sprint 2.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02.1: Estado de error (archivo que no cumple los requisitos) -->
+    <section data-pantalla="error" aria-labelledby="titulo-error">
+      <p class="migas">‹&nbsp; Actividades</p>
+      <div class="columnas">
+        <div class="columna info">
+          <div class="tarjeta">
+            <p class="titulo-actividad">Proyecto de Interacción Humano-Computador</p>
+            <div class="fila-estado">
+              <span class="etiqueta pendiente"><span class="punto" aria-hidden="true"></span>Pendiente de entrega</span>
+            </div>
+            <p class="datos-actividad">Entrega: 20 de octubre de 2026, 23:59<br>Profesor: Ana García</p>
+          </div>
+          <div class="tarjeta">
+            <h3 class="titulo-tarjeta">Requisitos de entrega</h3>
+            <ul class="lista-requisitos">
+              <li><svg class="icono" aria-hidden="true"><use href="#i-file"/></svg>Formato: PDF</li>
+              <li><svg class="icono" aria-hidden="true"><use href="#i-clock"/></svg>Tamaño máximo: 20 MB</li>
+              <li><svg class="icono" aria-hidden="true"><use href="#i-lista"/></svg>Máximo: 1 archivo</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="columna carga">
+          <div class="mensaje-error" role="alert">
+            <span class="circulo-error" aria-hidden="true"><svg class="icono"><use href="#i-x"/></svg></span>
+            <div>
+              <h2 class="titulo-error" id="titulo-error">Este archivo no se puede entregar</h2>
+              <p class="motivo-error" id="error-motivo">Esta actividad acepta únicamente archivos PDF.</p>
+            </div>
+          </div>
+          <div class="archivo con-error">
+            <span class="insignia doc" id="error-insignia" aria-hidden="true">DOC</span>
+            <div class="info-archivo">
+              <p class="nombre-archivo" id="error-nombre"></p>
+              <p class="meta-archivo" id="error-meta"></p>
+            </div>
+            <span class="marca-error" aria-hidden="true"><svg class="icono"><use href="#i-x"/></svg></span>
+          </div>
+          <div class="tarjeta soluciones">
+            <h3 class="titulo-tarjeta">¿Qué puedes hacer?</h3>
+            <ul>
+              <li id="error-solucion">✦&nbsp; Convertir tu archivo a PDF</li>
+              <li>✦&nbsp; Seleccionar otro archivo</li>
+            </ul>
+          </div>
+          <button class="boton principal ancho" type="button" id="boton-otro">Seleccionar otro archivo</button>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Selector de archivos del sistema (oculto): lo abren "Seleccionar archivo", "Cambiar archivo" y "Seleccionar otro archivo". -->
+  <input type="file" id="selector-archivo" accept=".pdf,application/pdf" hidden>
+
   <!-- Scripts normales (sin type="module"), para que funcione también con doble clic. -->
   <script src="js/datos.js"></script>
   <script src="js/app.js"></script>
-  <script>
-    // Muestra de cómo guardar un dato: borrar cuando el agente construya la primera historia.
-    window.addEventListener('hashchange', function () {
-      if (location.hash === '#/prueba') {
-        const veces = Datos.leer('visitas', 0) + 1;
-        Datos.guardar('visitas', veces);
-        document.getElementById('contador').textContent = veces;
-      }
-    });
-  </script>
+  <script src="js/entrega.js"></script>
 </body>
 </html>
