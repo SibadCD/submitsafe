@@ -151,7 +151,8 @@ Celular primero (390 px de ancho), una columna.
 
 El Figma es de escritorio (1440 × 900). La app se adapta así:
 
-- **Escritorio (900 px o más):** como el Figma. Menú lateral fijo de 240 px, barra superior de 72 px con notificaciones y usuario, contenido de hasta 1088 px en dos columnas: a la izquierda la actividad y los requisitos (520 px) y a la derecha la carga, el archivo o el error.
+- **Escritorio (900 px o más):** como el Figma. Menú lateral fijo de 240 px, barra superior de 72 px con notificaciones y usuario, contenido de hasta 1088 px.
+- **Dos columnas (1100 px o más):** a la izquierda la actividad y los requisitos y a la derecha la carga, el archivo o el error, repartidas en la proporción del Figma (520 : 540). Entre 900 y 1100 px las tarjetas van en una columna, porque con el menú lateral la columna derecha quedaba muy angosta.
 - **Celular (menos de 900 px):** el menú lateral se oculta y se abre con el botón ☰ de la barra superior, que también muestra el logo. Las columnas se apilan en este orden: actividad, requisitos y luego la carga o el archivo, para que el estado y los requisitos se lean antes de elegir el archivo. Por debajo de 420 px se oculta el nombre del usuario (queda el avatar) y los botones de acción ocupan todo el ancho.
 
 ## Components
