@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/tokens.css?v=2">
+  <link rel="stylesheet" href="css/estilos.css?v=2">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -221,9 +221,10 @@
   <!-- Selector de archivos del sistema (oculto): lo abren "Seleccionar archivo", "Cambiar archivo" y "Seleccionar otro archivo". -->
   <input type="file" id="selector-archivo" accept=".pdf,application/pdf" hidden>
 
-  <!-- Scripts normales (sin type="module"), para que funcione también con doble clic. -->
-  <script src="js/datos.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/entrega.js"></script>
+  <!-- Scripts normales (sin type="module"), para que funcione también con doble clic.
+       El ?v=N obliga al navegador a descargar la versión nueva: súbanlo al cambiar CSS o JS. -->
+  <script src="js/datos.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+  <script src="js/entrega.js?v=2"></script>
 </body>
 </html>
